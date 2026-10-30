@@ -1,6 +1,7 @@
 inputs:
 with inputs; let
   defaultUser = "matt";
+  dSys = ["aarch64-darwin" "x86_64-darwin"];
 in {
   buildEnv = hostname: {
     system,
@@ -34,7 +35,6 @@ in {
         vterm
         which-key
       ]);
-    dSys = ["aarch64-darwin" "x86_64-darwin"];
     isDarwin = builtins.elem system dSys;
   in
     pkgs.buildEnv {
