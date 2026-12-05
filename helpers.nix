@@ -8,7 +8,6 @@ in {
     modules,
     ...
   }: let
-    pkgs = nixpkgs.legacyPackages.${system};
     emacsWithPkgs = pkgs.emacs.pkgs.withPackages (epkgs:
       with epkgs; [
         ace-window
@@ -88,8 +87,13 @@ in {
     modules,
     system,
     username ? defaultUser,
-  }:
-    nix-darwin.lib.darwinSystem {
+  }: let
+    darwinLib =
+      if system == "x86_64-darwin"
+      then nix-darwin-old.lib
+      else nix-darwin.lib;
+  in
+    darwinLib.darwinSystem {
       specialArgs = {
         inherit inputs username hostname modules system;
       };

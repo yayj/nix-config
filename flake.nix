@@ -2,11 +2,18 @@
   description = "Nix Configurations of Qiru Yang";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/release-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/release-26.11";
 
     nix-darwin = {
-      url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    nixpkgs-old.url = "github:nixos/nixpkgs/release-26.05";
+
+    nix-darwin-old = {
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
+      inputs.nixpkgs.follows = "nixpkgs-old";
     };
 
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
