@@ -3,11 +3,15 @@
   pkgs,
   system,
   username,
+  agent-multiplexer,
   ...
-}: {
+}: let
+  am = agent-multiplexer.packages.${pkgs.stdenv.hostPlatform.system}.default;
+in {
   boot = {
     loader = {
       systemd-boot.enable = true;
+      systemd-boot.configurationLimit = 3;
       efi.canTouchEfiVariables = true;
     };
     initrd = {
@@ -46,6 +50,19 @@
   };
 
   services.openssh.enable = true;
+
+  systemd.services.agent-multiplexer = {
+    description = "SSH agent multiplexer";
+    wantedBy = ["multi-user.target"];
+    after = ["network-online.target"];
+    wants = ["network-online.target"];
+    serviceConfig = {
+      ExecStart = "${am}/bin/am -f ~/.ssh/am.sock -b ~/.ssh/agent";
+      User = username;
+      Group = "users";
+      Restart = "on-failure";
+    };
+  };
 
   users.users.${username} = {
     enable = true;

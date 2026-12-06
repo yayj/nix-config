@@ -107,7 +107,7 @@ in {
   }:
     nixpkgs.lib.nixosSystem {
       specialArgs = {
-        inherit username hostname system disko;
+        inherit username hostname system disko agent-multiplexer;
       };
       modules = [./nixos];
     };

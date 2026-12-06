@@ -22,6 +22,8 @@
       url = "github:nix-community/disko/v1.12.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    agent-multiplexer.url = "github:yayj/agent-multiplexer";
   };
 
   outputs = {self, ...} @ inputs:
