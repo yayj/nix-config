@@ -38,7 +38,7 @@
         };
         Freedom = {
           system = "x86_64-darwin";
-          modules = ["browsers" "dev" "emacs"];
+          modules = ["browsers" "btc" "dev" "emacs" "im"];
         };
         Liberty = {
           system = "aarch64-darwin";

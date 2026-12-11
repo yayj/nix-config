@@ -6,20 +6,25 @@
   homebrew = {
     casks =
       [
+        "alt-tab"
         "bettertouchtool"
         "calibre"
         "cloudflare-warp"
-        "contexts"
+        "hiddenbar"
         "karabiner-elements"
         "keepingyouawake"
         "kitty"
         "loop"
-        "raycast"
         "snipaste"
         "squirrel-app"
+        "teamviewer"
+        "tinycast"
       ]
       ++ lib.optionals (builtins.elem "browsers" modules) [
         "brave-browser"
+      ]
+      ++ lib.optionals (builtins.elem "btc" modules) [
+        "bitcoin-core"
       ]
       ++ lib.optionals (builtins.elem "im" modules) [
         "signal"
@@ -36,7 +41,6 @@
       ];
     masApps =
       {
-        "Hidden Bar" = 1452453066;
         "Windows App" = 1295203466;
       }
       // lib.optionalAttrs (builtins.elem "im" modules) {
