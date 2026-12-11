@@ -1,12 +1,12 @@
 ZSH="${HOME}/.omz"
 ZSH_CACHE_DIR="${HOME}/.cache/oh-my-zsh"
-EMACS_SOCK="${HOME}/.emacs.d/server"
 
 if [[ -d ~/.nix-profile/bin && ! ":$PATH:" =~ ":$HOME/.nix-profile/bin:" ]]; then
   export PATH="$HOME/.nix-profile/bin:$PATH"
 fi
 
-export EDITOR="emacsclient -s ${EMACS_SOCK} -a ''  -r"
+export EDITOR=emacsclient
+export EMACS_SOCKET_NAME="${HOME}/.emacs.d/server"
 export LANG="en_US.UTF-8"
 export LC_ALL="en_US.UTF-8"
 export LC_CTYPE="en_US.UTF-8"

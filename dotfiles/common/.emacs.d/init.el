@@ -19,6 +19,17 @@
         tcl-indent-level 2
         typescript-indent-level 2)
 
+;; my/focus-gui-frame forces to focus the current frame, which is intended for the shortcut usage.
+;; For example, script
+;;   [ "$(emacsclient -e '(my/focus-gui-frame)' 2>/dev/null)" = 't' ] || emacsclient -a '' -c -n
+;; forces to focus the current frame, otherwise launches a new one.
+(defun my/focus-gui-frame ()
+  (let ((frame (seq-find #'display-graphic-p (frame-list))))
+    (when frame
+      (select-frame-set-input-focus frame)
+      t)))
+
+
 ;; UI adjustment
 (defun apply-ui-settings (frame)
   "Apply setting for each frames."

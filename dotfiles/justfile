@@ -76,6 +76,7 @@ _rime cmd:
 [unix]
 _setup_common:
   @{{stow}} -t "${HOME}" common
+  @chmod 700 "${HOME}/.ssh" "${HOME}/.emacs.d"
 
 [windows]
 _setup_common:
