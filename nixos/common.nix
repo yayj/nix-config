@@ -51,19 +51,6 @@ in {
 
   services.openssh.enable = true;
 
-  systemd.services.agent-multiplexer = {
-    description = "SSH agent multiplexer";
-    wantedBy = ["multi-user.target"];
-    after = ["network-online.target"];
-    wants = ["network-online.target"];
-    serviceConfig = {
-      ExecStart = "${am}/bin/am -f ~/.ssh/am.sock -b ~/.ssh/agent";
-      User = username;
-      Group = "users";
-      Restart = "on-failure";
-    };
-  };
-
   users.users.${username} = {
     enable = true;
     isNormalUser = true;

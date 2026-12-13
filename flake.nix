@@ -11,6 +11,11 @@
 
     nixpkgs-old.url = "github:nixos/nixpkgs/release-26.05";
 
+    system-manager = {
+      url = "github:numtide/system-manager/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     nix-darwin-old = {
       url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
       inputs.nixpkgs.follows = "nixpkgs-old";
@@ -62,6 +67,18 @@
         lib.mapAttrs
         (name: host: helpers.mkNixos name host)
         (lib.filterAttrs (_: host: helpers.isNixos host) hosts);
+      systemConfigs =
+        lib.mapAttrs
+        (name: host: helpers.mkSystemConfigs name host)
+        (lib.filterAttrs (_: {
+          modules,
+          system,
+          ...
+        }:
+          (builtins.elem "server" modules)
+          && (builtins.elem system ["aarch64-linux" "x86_64-linux"])
+          && !(builtins.elem "nixos" modules))
+        hosts);
       packages =
         lib.foldl' lib.recursiveUpdate {}
         (lib.mapAttrsToList (name: host:

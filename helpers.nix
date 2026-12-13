@@ -109,7 +109,25 @@ in {
       specialArgs = {
         inherit username hostname system disko agent-multiplexer;
       };
-      modules = [./nixos];
+      modules = [./nixos ./systemd];
+    };
+
+  mkSystemConfigs = hostname: {
+    system,
+    username ? defaultUser,
+    ...
+  }:
+    system-manager.lib.makeSystemConfig {
+      specialArgs = {
+        inherit username system system-manager agent-multiplexer;
+      };
+      modules = [
+        ({system, ...}: {
+          nixpkgs.hostPlatform = system;
+          system-manager.allowAnyDistro = true;
+        })
+        ./systemd
+      ];
     };
 
   isDarwin = {system, ...}: builtins.elem system dSys;
