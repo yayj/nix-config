@@ -1,6 +1,7 @@
 {
   lib,
   modules,
+  system,
   ...
 }: {
   homebrew = {
@@ -18,14 +19,11 @@
         "snipaste"
         "squirrel-app"
         "teamviewer"
-        "tinycast"
       ]
-      ++ lib.optionals (builtins.elem "browsers" modules) [
-        "brave-browser"
-      ]
-      ++ lib.optionals (builtins.elem "btc" modules) [
-        "bitcoin-core"
-      ]
+      ++ lib.optionals (system == "aarch64-darwin") ["tinycast"]
+      ++ lib.optionals (system == "aarch64-darwin") ["raycast"]
+      ++ lib.optionals (builtins.elem "browsers" modules) ["brave-browser"]
+      ++ lib.optionals (builtins.elem "btc" modules) ["bitcoin-core"]
       ++ lib.optionals (builtins.elem "im" modules) [
         "signal"
         "viber"
