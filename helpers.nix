@@ -18,6 +18,7 @@ in {
         doom-modeline
         eglot
         format-all
+        ghostel
         ivy
         ivy-rich
         just-mode
@@ -31,7 +32,6 @@ in {
         treesit-auto
         treesit-fold
         treesit-grammars.with-all-grammars
-        vterm
         which-key
       ]);
     isDarwin = builtins.elem system dSys;
