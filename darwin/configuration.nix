@@ -44,6 +44,8 @@
     primaryUser = username;
 
     defaults = {
+      NSGlobalDomain.AppleActionOnDoubleClick = "None";
+
       controlcenter = {
         AirDrop = true;
         BatteryShowPercentage = true;
@@ -51,6 +53,8 @@
 
       dock = {
         autohide = true;
+        mineffect = "scale";
+        minimize-to-application = true;
         orientation = "bottom";
         show-recents = false;
         wvous-bl-corner = 1;
