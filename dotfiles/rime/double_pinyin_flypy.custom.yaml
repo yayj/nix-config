@@ -4,13 +4,12 @@ patch:
       states: [中, 英]
       reset: 0
     - name: simplification
-      states: [漢, 汉]
-      reset: 1
+      states: [汉, 漢]
+      reset: 0
   "engine/translators/+":
     - table_translator@emoji
     - table_translator@math
-  "translator/dictionary+":
-    - imported
+  translator/dictionary: imported
   emoji:
     dictionary: ""
     user_dict: dicts/emoji
@@ -23,3 +22,6 @@ patch:
     db_class: stabledb
     enable_completion: true
     enable_sentence: false
+  simplifier:
+    option_name: simplification
+    opencc_config: s2t.json

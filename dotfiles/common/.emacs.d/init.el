@@ -137,6 +137,8 @@
               :config
               (doom-modeline-mode 1))
 
+(use-package! edit-indirect)
+
 ;; Emacs Polyglot (https://github.com/joaotavora/eglot)
 (use-package! eglot
               :hook ((c-ts-mode . eglot-ensure)
@@ -191,8 +193,8 @@
               :after ivy
               :config (ivy-rich-mode 1))
 
-(use-package! just-mode
-              :init (setopt just-indent-offset 2))
+(use-package! just-ts-mode
+              :init (setopt just-ts-indent-offset 2))
 
 ;; Magit (https://magit.vc/)
 (use-package! magit)
